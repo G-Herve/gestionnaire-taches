@@ -1,0 +1,47 @@
+package com.gomez.gestionnaire_taches.service;
+
+import com.gomez.gestionnaire_taches.dto.TacheResponse;
+import com.gomez.gestionnaire_taches.repository.TacheRepository;
+import com.gomez.gestionnaire_taches.repository.UtilisateurRepository;
+import org.springframework.stereotype.Service;
+import com.gomez.gestionnaire_taches.dto.TacheRequest;
+import com.gomez.gestionnaire_taches.exception.ResourceNotFoundException;
+import com.gomez.gestionnaire_taches.model.Tache;
+import com.gomez.gestionnaire_taches.model.Utilisateur;
+
+@Service
+public class TacheService {
+
+    private final TacheRepository tacheRepository;
+    private final UtilisateurRepository utilisateurRepository;
+
+    public TacheService(TacheRepository tacheRepository,
+                        UtilisateurRepository utilisateurRepository) {
+        this.tacheRepository = tacheRepository;
+        this.utilisateurRepository = utilisateurRepository;
+    }
+
+    public TacheResponse creer(TacheRequest request) {
+        Utilisateur utilisateur = utilisateurRepository.findById(request.utilisateurId())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Utilisateur introuvable : " + request.utilisateurId()));
+
+        Tache tache = new Tache();
+        tache.setTitre(request.titre());
+        tache.setDescription(request.description());
+        tache.setUtilisateur(utilisateur);
+
+        Tache sauvegardee = tacheRepository.save(tache);
+        return versResponse(sauvegardee);
+    }
+
+    private TacheResponse versResponse(Tache t) {
+        return new TacheResponse(
+                t.getId(),
+                t.getTitre(),
+                t.getDescription(),
+                t.getStatut(),
+                t.getDateCreation(),
+                t.getUtilisateur().getId());
+    }
+}

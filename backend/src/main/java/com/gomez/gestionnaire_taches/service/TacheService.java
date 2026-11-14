@@ -9,6 +9,8 @@ import com.gomez.gestionnaire_taches.exception.ResourceNotFoundException;
 import com.gomez.gestionnaire_taches.model.Tache;
 import com.gomez.gestionnaire_taches.model.Utilisateur;
 
+import java.util.List;
+
 @Service
 public class TacheService {
 
@@ -43,5 +45,12 @@ public class TacheService {
                 t.getStatut(),
                 t.getDateCreation(),
                 t.getUtilisateur().getId());
+    }
+
+    public List<TacheResponse> lister() {
+       return tacheRepository.findAll()
+               .stream()
+               .map(this::versResponse)
+               .toList();
     }
 }

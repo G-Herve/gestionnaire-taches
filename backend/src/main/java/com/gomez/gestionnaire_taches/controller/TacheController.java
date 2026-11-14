@@ -7,6 +7,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/taches")
 public class TacheController {
@@ -21,5 +23,11 @@ public class TacheController {
     @ResponseStatus(HttpStatus.CREATED)
     public TacheResponse creer(@RequestBody @Valid TacheRequest request) {
         return tacheService.creer(request);
+    }
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<TacheResponse> getTaches() {
+        return  tacheService.lister();
     }
 }

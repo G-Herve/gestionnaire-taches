@@ -1,0 +1,25 @@
+package com.gomez.gestionnaire_taches.controller;
+
+import com.gomez.gestionnaire_taches.dto.TacheRequest;
+import com.gomez.gestionnaire_taches.dto.TacheResponse;
+import com.gomez.gestionnaire_taches.service.TacheService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/taches")
+public class TacheController {
+
+    private final TacheService tacheService;
+
+    public TacheController(TacheService tacheService) {
+        this.tacheService = tacheService;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public TacheResponse creer(@RequestBody @Valid TacheRequest request) {
+        return tacheService.creer(request);
+    }
+}

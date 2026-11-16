@@ -1,6 +1,7 @@
 package com.gomez.gestionnaire_taches.service;
 
 import com.gomez.gestionnaire_taches.dto.StatutRequest;
+import com.gomez.gestionnaire_taches.dto.TacheModificationRequest;
 import com.gomez.gestionnaire_taches.dto.TacheResponse;
 import com.gomez.gestionnaire_taches.repository.TacheRepository;
 import com.gomez.gestionnaire_taches.repository.UtilisateurRepository;
@@ -69,5 +70,21 @@ public class TacheService {
                 .orElseThrow(() -> new ResourceNotFoundException("Tache introuvable : " + id));
 
         tacheRepository.delete(tache);
+    }
+
+    public TacheResponse modifier(Long id, TacheModificationRequest request) {
+        Tache tache = tacheRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Tache întrouvable : " + id));
+
+        Utilisateur utilisateur = utilisateurRepository.findById(request.utilisateurId())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Utilisateur introuvable : " + request.utilisateurId()));
+
+        tache.setTitre(request.titre());
+        tache.setDescription(request.description());
+        tache.setUtilisateur(utilisateur);
+
+        Tache sauvegardee = tacheRepository.save(tache);
+        return versResponse(sauvegardee);
     }
 }

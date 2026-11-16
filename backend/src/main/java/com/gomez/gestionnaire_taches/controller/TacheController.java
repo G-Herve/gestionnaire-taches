@@ -1,6 +1,7 @@
 package com.gomez.gestionnaire_taches.controller;
 
 import com.gomez.gestionnaire_taches.dto.StatutRequest;
+import com.gomez.gestionnaire_taches.dto.TacheModificationRequest;
 import com.gomez.gestionnaire_taches.dto.TacheRequest;
 import com.gomez.gestionnaire_taches.dto.TacheResponse;
 import com.gomez.gestionnaire_taches.service.TacheService;
@@ -42,4 +43,10 @@ public class TacheController {
     public void deleteTache(@PathVariable Long id) {
         tacheService.supprimer(id);
     }
+
+    @PutMapping("/{id}")
+    public TacheResponse updater(@PathVariable Long id, @Valid @RequestBody TacheModificationRequest request) {
+        return tacheService.modifier(id, request);
+    }
+
 }

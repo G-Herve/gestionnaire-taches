@@ -1,5 +1,6 @@
 package com.gomez.gestionnaire_taches.service;
 
+import com.gomez.gestionnaire_taches.dto.StatutRequest;
 import com.gomez.gestionnaire_taches.dto.TacheResponse;
 import com.gomez.gestionnaire_taches.repository.TacheRepository;
 import com.gomez.gestionnaire_taches.repository.UtilisateurRepository;
@@ -52,5 +53,14 @@ public class TacheService {
                .stream()
                .map(this::versResponse)
                .toList();
+    }
+
+    public TacheResponse changerStatut(Long id, StatutRequest request) {
+        Tache tache = tacheRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException ("Tâche introuvable : " + id));
+
+        tache.setStatut(request.statut());
+
+        return versResponse(tacheRepository.save(tache));
     }
 }

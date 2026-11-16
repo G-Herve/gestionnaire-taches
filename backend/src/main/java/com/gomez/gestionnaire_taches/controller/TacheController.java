@@ -1,5 +1,6 @@
 package com.gomez.gestionnaire_taches.controller;
 
+import com.gomez.gestionnaire_taches.dto.StatutRequest;
 import com.gomez.gestionnaire_taches.dto.TacheRequest;
 import com.gomez.gestionnaire_taches.dto.TacheResponse;
 import com.gomez.gestionnaire_taches.service.TacheService;
@@ -29,5 +30,10 @@ public class TacheController {
     @ResponseStatus(HttpStatus.OK)
     public List<TacheResponse> getTaches() {
         return  tacheService.lister();
+    }
+
+    @PatchMapping("/{id}/statut")
+    public TacheResponse changerStatut(@PathVariable Long id, @Valid @RequestBody StatutRequest request) {
+        return tacheService.changerStatut(id, request);
     }
 }

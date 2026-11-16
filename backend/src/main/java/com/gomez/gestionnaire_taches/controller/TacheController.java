@@ -36,4 +36,10 @@ public class TacheController {
     public TacheResponse changerStatut(@PathVariable Long id, @Valid @RequestBody StatutRequest request) {
         return tacheService.changerStatut(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteTache(@PathVariable Long id) {
+        tacheService.supprimer(id);
+    }
 }

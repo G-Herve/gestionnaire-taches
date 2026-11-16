@@ -63,4 +63,11 @@ public class TacheService {
 
         return versResponse(tacheRepository.save(tache));
     }
+
+    public void supprimer(Long id) {
+        Tache tache = tacheRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Tache introuvable : " + id));
+
+        tacheRepository.delete(tache);
+    }
 }

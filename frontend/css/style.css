@@ -68,3 +68,9 @@ button {
 button:hover {
   background: #2b57ad;
 }
+
+.carte > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
